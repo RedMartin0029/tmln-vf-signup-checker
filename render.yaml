@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: presale-checker
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    healthCheckPath: /
+    envVars:
+      - key: TM_API_KEY
+        sync: false          # set manually in Render dashboard
+      - key: DISCORD_BOT_TOKEN
+        sync: false
+      - key: DISCORD_WEBHOOK
+        sync: false
+      - key: DISCORD_GUILD_ID
+        sync: false
+      - key: POLL_INTERVAL_MINUTES
+        value: "30"
+      - key: VERIFY_PAGES
+        value: "true"
